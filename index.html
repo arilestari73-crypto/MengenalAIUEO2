@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ayo Belajar Huruf Vokal A, I, U, E, O - Media PAUD</title>
+  <!-- Google Fonts: Fredoka (Ramah anak & mudah dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dekorasi Latar Belakang -->
+  <div class="bg-decorations" aria-hidden="true">
+    <div class="cloud cloud-1">☁️</div>
+    <div class="cloud cloud-2">☁️</div>
+    <div class="sun">🌞</div>
+  </div>
+
+  <!-- Header Navigasi Utama -->
+  <header class="top-bar">
+    <button id="btn-home" class="btn-icon btn-yellow" title="Halaman Utama" aria-label="Halaman Utama">🏠</button>
+    <div class="app-badge">Belajar Huruf Vokal</div>
+    <div class="top-controls">
+      <a id="btn-teacher-guide" href="https://docs.google.com/document/d/GANTI_DENGAN_ID_DOKUMEN_ANDA/edit" target="_blank" rel="noopener noreferrer" class="btn-teacher" title="Buka Panduan Guru">
+        📖 Petunjuk Guru
+      </a>
+      <button id="btn-sound" class="btn-icon btn-blue" title="Pengaturan Suara" aria-label="Suara Aktif">🔊</button>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <main class="app-container">
+
+    <!-- A. HALAMAN PEMBUKA -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-card">
+        <div class="rainbow-banner">🌈✨🎈</div>
+        <h1 class="main-title">AYO BELAJAR HURUF VOKAL!</h1>
+        <p class="subtitle">Mengenal Huruf <strong>A, I, U, E, O</strong> Sambil Bermain</p>
+        
+        <div class="mascot-showcase" aria-hidden="true">
+          <span class="mascot-item bounce-1">👧🏻</span>
+          <span class="mascot-item bounce-2">🦁</span>
+          <span class="mascot-item bounce-3">👦🏽</span>
+        </div>
+
+        <div class="student-input-box">
+          <label for="student-name">Siapa namamu, Anak Hebat?</label>
+          <input type="text" id="student-name" placeholder="Ketik namamu di sini..." maxlength="30" autocomplete="off" />
+        </div>
+
+        <button id="btn-start" class="btn-primary btn-pulse">
+          🚀 MULAI BELAJAR
+        </button>
+      </div>
+    </section>
+
+    <!-- MENU UTAMA PILIHAN KEGIATAN -->
+    <section id="screen-menu" class="screen">
+      <h2 class="section-title">Halo, <span id="display-student-name">Anak Hebat</span>! Mau bermain apa?</h2>
+      <div class="menu-grid">
+        <button class="menu-card card-a" onclick="navigateTo('screen-learn')">
+          <span class="menu-emoji">🔤</span>
+          <h3>1. Kenal Huruf</h3>
+          <p>Belajar bunyi A, I, U, E, O & gambar benda</p>
+        </button>
+
+        <button class="menu-card card-i" onclick="navigateTo('screen-game1')">
+          <span class="menu-emoji">🎯</span>
+          <h3>2. Tebak Gambar</h3>
+          <p>Pilih huruf awal dari gambar benda</p>
+        </button>
+
+        <button class="menu-card card-u" onclick="navigateTo('screen-game2')">
+          <span class="menu-emoji">🧩</span>
+          <h3>3. Lengkapi Kata</h3>
+          <p>Isi huruf vokal yang hilang pada kata</p>
+        </button>
+
+        <button class="menu-card card-e" onclick="navigateTo('screen-game3')">
+          <span class="menu-emoji">🔗</span>
+          <h3>4. Pasangkan</h3>
+          <p>Hubungkan huruf dengan gambarnya</p>
+        </button>
+
+        <button class="menu-card card-o full-width-card" onclick="navigateTo('screen-eval')">
+          <span class="menu-emoji">🏆</span>
+          <h3>5. Tantangan Bintang (Evaluasi)</h3>
+          <p>10 soal seru untuk mendapatkan piala bintang!</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- B. MENU PENGENALAN HURUF VOKAL -->
+    <section id="screen-learn" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="navigateTo('screen-menu')">⬅️ Menu</button>
+        <h2>Kenal Huruf Vokal</h2>
+        <button class="btn-repeat" onclick="speakCurrentVowel()">🔊 Ulangi</button>
+      </div>
+
+      <p class="instruction-text">Tekan huruf besar di bawah ini untuk mendengar suaranya!</p>
+
+      <!-- Pilihan 5 Huruf Vokal Besar -->
+      <div class="vowel-selector">
+        <button class="vowel-btn v-a active" data-vowel="A" onclick="selectVowel('A')">A</button>
+        <button class="vowel-btn v-i" data-vowel="I" onclick="selectVowel('I')">I</button>
+        <button class="vowel-btn v-u" data-vowel="U" onclick="selectVowel('U')">U</button>
+        <button class="vowel-btn v-e" data-vowel="E" onclick="selectVowel('E')">E</button>
+        <button class="vowel-btn v-o" data-vowel="O" onclick="selectVowel('O')">O</button>
+      </div>
+
+      <!-- Tampilan Benda untuk Huruf Terpilih -->
+      <div class="vowel-detail-box">
+        <div class="big-letter-display" id="learn-big-letter" onclick="speakCurrentVowel()">A</div>
+        <div class="items-grid" id="learn-items-grid">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- C. PERMAINAN 1: TEBAK GAMBAR -->
+    <section id="screen-game1" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="navigateTo('screen-menu')">⬅️ Menu</button>
+        <h2>Permainan 1: Tebak Gambar</h2>
+        <button class="btn-repeat" onclick="repeatGame1Audio()">🔊 Soal</button>
+      </div>
+
+      <div class="game-box">
+        <p class="instruction-text">Gambar apakah ini? Apa huruf awalnya?</p>
+        <div class="flashcard-visual" id="g1-visual" onclick="repeatGame1Audio()">
+          <span class="big-emoji" id="g1-emoji">🍎</span>
+          <span class="word-hint" id="g1-hint">? - PEL</span>
+        </div>
+
+        <div class="feedback-banner" id="g1-feedback">Pilih salah satu huruf di bawah!</div>
+
+        <div class="vowel-options" id="g1-options">
+          <button class="opt-btn v-a" onclick="checkGame1('A')">A</button>
+          <button class="opt-btn v-i" onclick="checkGame1('I')">I</button>
+          <button class="opt-btn v-u" onclick="checkGame1('U')">U</button>
+          <button class="opt-btn v-e" onclick="checkGame1('E')">E</button>
+          <button class="opt-btn v-o" onclick="checkGame1('O')">O</button>
+        </div>
+
+        <button id="g1-next" class="btn-primary hidden" onclick="nextGame1()">Soal Berikutnya ➡️</button>
+      </div>
+    </section>
+
+    <!-- D. PERMAINAN 2: LENGKAPI KATA YANG HILANG -->
+    <section id="screen-game2" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="navigateTo('screen-menu')">⬅️ Menu</button>
+        <h2>Permainan 2: Lengkapi Kata</h2>
+        <button class="btn-repeat" onclick="repeatGame2Audio()">🔊 Soal</button>
+      </div>
+
+      <div class="game-box">
+        <p class="instruction-text">Huruf vokal apa yang hilang pada kata di bawah ini?</p>
+        <div class="flashcard-visual" onclick="repeatGame2Audio()">
+          <span class="big-emoji" id="g2-emoji">🐟</span>
+          <div class="missing-word-display" id="g2-word">_ K A N</div>
+        </div>
+
+        <div class="feedback-banner" id="g2-feedback">Ketuk huruf yang tepat untuk mengisi kotak kosong!</div>
+
+        <div class="vowel-options" id="g2-options">
+          <button class="opt-btn v-a" onclick="checkGame2('A')">A</button>
+          <button class="opt-btn v-i" onclick="checkGame2('I')">I</button>
+          <button class="opt-btn v-u" onclick="checkGame2('U')">U</button>
+          <button class="opt-btn v-e" onclick="checkGame2('E')">E</button>
+          <button class="opt-btn v-o" onclick="checkGame2('O')">O</button>
+        </div>
+
+        <button id="g2-next" class="btn-primary hidden" onclick="nextGame2()">Soal Berikutnya ➡️</button>
+      </div>
+    </section>
+
+    <!-- E. PERMAINAN 3: PASANGKAN HURUF DAN GAMBAR -->
+    <section id="screen-game3" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="navigateTo('screen-menu')">⬅️ Menu</button>
+        <h2>Permainan 3: Pasangkan</h2>
+        <button class="btn-repeat" onclick="initGame3()">🔄 Acak Ulang</button>
+      </div>
+
+      <p class="instruction-text">Ketuk <strong>Huruf</strong> lalu ketuk <strong>Gambar</strong> yang cocok (atau seret huruf ke gambar)!</p>
+      <div class="feedback-banner" id="g3-feedback">Ayo pasangkan kelima huruf vokal dengan gambarnya!</div>
+
+      <div class="matching-arena">
+        <div class="match-column" id="g3-letters">
+          <!-- Huruf A, I, U, E, O -->
+        </div>
+        <div class="match-column" id="g3-images">
+          <!-- Gambar benda acak -->
+        </div>
+      </div>
+
+      <button id="g3-next" class="btn-primary hidden" onclick="initGame3()">Main Lagi 🔄</button>
+    </section>
+
+    <!-- F. HALAMAN EVALUASI (10 SOAL) -->
+    <section id="screen-eval" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" onclick="navigateTo('screen-menu')">⬅️ Menu</button>
+        <h2>Evaluasi Bintang</h2>
+        <div class="progress-pill" id="eval-progress">Soal 1 / 10</div>
+      </div>
+
+      <!-- Area Soal Evaluasi -->
+      <div id="eval-quiz-area" class="game-box">
+        <p class="instruction-text" id="eval-question-text">Pertanyaan...</p>
+        <div class="flashcard-visual" onclick="repeatEvalAudio()">
+          <span class="big-emoji" id="eval-emoji">🍎</span>
+          <div class="missing-word-display" id="eval-word">_ P E L</div>
+        </div>
+
+        <div class="vowel-options" id="eval-options">
+          <button class="opt-btn v-a" onclick="submitEvalAnswer('A')">A</button>
+          <button class="opt-btn v-i" onclick="submitEvalAnswer('I')">I</button>
+          <button class="opt-btn v-u" onclick="submitEvalAnswer('U')">U</button>
+          <button class="opt-btn v-e" onclick="submitEvalAnswer('E')">E</button>
+          <button class="opt-btn v-o" onclick="submitEvalAnswer('O')">O</button>
+        </div>
+      </div>
+
+      <!-- Area Hasil Evaluasi -->
+      <div id="eval-result-area" class="result-card hidden">
+        <div class="stars-container" id="eval-stars">⭐⭐⭐⭐⭐</div>
+        <h2 id="eval-motivation">Luar Biasa, Anak Hebat!</h2>
+        <p class="result-student">Nama: <strong id="res-name">Siswa</strong></p>
+
+        <div class="score-summary">
+          <div class="score-box box-correct">
+            <span>Benar</span>
+            <strong id="res-correct">0</strong>
+          </div>
+          <div class="score-box box-wrong">
+            <span>Salah</span>
+            <strong id="res-wrong">0</strong>
+          </div>
+          <div class="score-box box-total">
+            <span>Nilai</span>
+            <strong id="res-score">0</strong>
+          </div>
+        </div>
+
+        <!-- Status Pengiriman ke Google Spreadsheet -->
+        <div id="spreadsheet-status" class="sync-status">
+          ⏳ Menyimpan nilai ke catatan guru...
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-primary" onclick="startEvaluation()">🔄 ULANGI PERMAINAN</button>
+          <button class="btn-secondary" onclick="navigateTo('screen-closing')">🎉 SELESAI BELAJAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. HALAMAN PENUTUP -->
+    <section id="screen-closing" class="screen">
+      <div class="welcome-card closing-card">
+        <div class="rainbow-banner">🏆🌟🎉</div>
+        <h1 class="main-title">Terima Kasih, Anak Hebat!</h1>
+        <p class="closing-message">
+          Kamu sudah pintar mengenal huruf vokal <strong>A, I, U, E, O</strong> hari ini. 
+          Terus semangat belajar dan bermain ya! Sampai jumpa lagi!
+        </p>
+        <div class="mascot-showcase" aria-hidden="true">
+          <span class="mascot-item bounce-1">👏</span>
+          <span class="mascot-item bounce-2">🎓</span>
+          <span class="mascot-item bounce-3">💖</span>
+        </div>
+        <button class="btn-primary" onclick="navigateTo('screen-welcome')">🏠 KEMBALI KE AWAL</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Overlay Animasi Bintang Apresiasi -->
+  <div id="star-celebration" class="star-overlay hidden" aria-hidden="true">
+    <div class="star-burst">⭐ Hebat! ⭐</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
